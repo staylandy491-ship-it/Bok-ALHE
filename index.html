@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أدمن بنك الحظ</title>
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --card-bg: #131c31;
+      --card-hover: #1a2642;
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --emerald: #10b981;
+      --danger: #ef4444;
+      --info: #3b82f6;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #172554 0%, var(--bg-dark) 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 14px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* شاشة الترحيب وتسجيل الدخول */
+    #login-screen {
+      margin-top: 5vh;
+      background: var(--card-bg);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 20px;
+      padding: 32px 22px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+    }
+
+    .logo-badge {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #b45309);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 0 25px rgba(245, 158, 11, 0.4);
+    }
+
+    #login-screen h1 {
+      font-size: 25px;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+      line-height: 1.5;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .hook-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      font-size: 14px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .year-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+
+    #login-screen p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    .input-group {
+      margin-bottom: 14px;
+      text-align: right;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #090e1a;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--gold);
+    }
+
+    .account-preview-banner {
+      background: #090e1a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .account-preview-banner strong {
+      color: var(--gold-light);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #d97706);
+      color: #0b1120;
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-info {
+      background: var(--info);
+      color: #fff;
+    }
+
+    .btn-copy {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--gold-light);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 13px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    /* روابط التواصل في شاشة الترحيب */
+    .login-contacts {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .contact-pill:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .contact-whatsapp {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+
+    .contact-telegram {
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+    }
+
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #1d9bf0;
+      color: #fff;
+      font-size: 12px;
+      line-height: 1;
+      flex-shrink: 0;
+      box-shadow: 0 0 10px rgba(29, 155, 240, 0.55);
+      vertical-align: middle;
+    }
+
+    /* لوحة التحكم الرئيسية */
+    #dashboard-screen {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card-bg);
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      margin-bottom: 20px;
+    }
+
+    .header-bar h2 {
+      font-size: 18px;
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .status-dot {
+      font-size: 12px;
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.12);
+      padding: 4px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .grid-menu {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .menu-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, border-color 0.2s;
+    }
+
+    .menu-card:hover {
+      background: var(--card-hover);
+      border-color: rgba(245, 158, 11, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .menu-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .icon-open { background: rgba(245, 158, 11, 0.15); color: var(--gold-light); }
+    .icon-charge { background: rgba(16, 185, 129, 0.15); color: var(--emerald); }
+    .icon-ban { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+    .icon-unban { background: rgba(59, 130, 246, 0.15); color: var(--info); }
+    .icon-app { background: rgba(168, 85, 247, 0.15); color: #c084fc; }
+
+    .menu-info h3 {
+      font-size: 17px;
+      margin-bottom: 3px;
+    }
+
+    .menu-info span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* النوافذ المنبثقة (Modals) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    .modal-box {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 22px 18px;
+      position: relative;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .modal-header h3 {
+      font-size: 19px;
+      color: var(--gold-light);
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* صندوق النسخ السريع */
+    .copy-box {
+      background: #090e1a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .copy-meta {
+      text-align: right;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .copy-value {
+      font-size: 16px;
+      font-weight: bold;
+      color: var(--gold-light);
+      user-select: all;
+      direction: ltr;
+      text-align: right;
+    }
+
+    /* إشعار الصورة */
+    .receipt-preview {
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .receipt-preview img.receipt-large {
+      width: 100%;
+      min-height: 320px;
+      max-height: 62vh;
+      object-fit: contain;
+      border-radius: 16px;
+      border: 2px solid rgba(245, 158, 11, 0.55);
+      margin-bottom: 12px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+      background: #090e1a;
+    }
+
+    .receipt-preview img.receipt-charge {
+      width: 100%;
+      border-radius: 16px;
+      border: 2px solid rgba(16, 185, 129, 0.55);
+      margin-bottom: 12px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+      background: #090e1a;
+    }
+
+    .receipt-preview img.receipt-ban {
+      width: 100%;
+      border-radius: 16px;
+      border: 2px solid rgba(239, 68, 68, 0.6);
+      margin-bottom: 12px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+      background: #090e1a;
+    }
+
+    .receipt-preview img.receipt-unban {
+      width: 100%;
+      border-radius: 16px;
+      border: 2px solid rgba(59, 130, 246, 0.6);
+      margin-bottom: 12px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+      background: #090e1a;
+    }
+
+    /* إشعار التنبيه العام */
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      border: 1px solid var(--emerald);
+      color: #fff;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-weight: bold;
+      font-size: 15px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      z-index: 200;
+      display: none;
+      text-align: center;
+      min-width: 260px;
+      max-width: 92vw;
+    }
+
+    /* الفوتر */
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    footer a {
+      color: var(--gold-light);
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 20px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+    }
+
+    footer a.wa-footer {
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- إشعار منبثق -->
+  <div id="toast" class="toast"></div>
+
+  <div class="container">
+    <!-- 1. شاشة الترحيب -->
+    <div id="login-screen">
+      <div class="logo-badge">🏦</div>
+      <h1>
+        <span>أدمن بنك الحظ</span>
+        <span class="verified-badge" title="موثق">✓</span>
+      </h1>
+      <div class="hook-tag">[ميزة الوضع الخطاف🎉]</div>
+      <div class="year-row">
+        <span>2027</span>
+        <span class="verified-badge" title="موثق">✓</span>
+      </div>
+      <p>لوحة الإدارة والتحكم الرئيسية</p>
+
+      <div class="input-group">
+        <label for="admin-pass">اكتب كلمة السر</label>
+        <input type="password" id="admin-pass" placeholder="أدخل كلمة السر للدخول..." />
+      </div>
+
+      <button class="btn btn-gold" onclick="checkLogin()">دخول الموقع</button>
+      <div id="login-error" class="error-msg">كلمة السر غير صحيحة، حاول مرة أخرى</div>
+
+      <!-- روابط التواصل تحت كلمة السر -->
+      <div class="login-contacts">
+        <a class="contact-pill contact-whatsapp" href="https://wa.me/22376335433" target="_blank" rel="noopener noreferrer">
+          <span>تواصل واتساب +22376335433 🇲🇱</span>
+          <span class="verified-badge" title="موثق">✓</span>
+        </a>
+        <a class="contact-pill contact-telegram" href="https://t.me/Foa599" target="_blank" rel="noopener noreferrer">
+          <span>تواصل تلجرام @Foa599</span>
+          <span class="verified-badge" title="موثق">✓</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 2. شاشة لوحة التحكم -->
+    <div id="dashboard-screen">
+      <div class="header-bar">
+        <h2>
+          <span>🏦 أدمن بنك الحظ</span>
+          <span class="verified-badge" title="موثق">✓</span>
+        </h2>
+        <span class="status-dot">● متصل</span>
+      </div>
+
+      <div class="grid-menu">
+        <!-- فتح حساب -->
+        <div class="menu-card" onclick="openModal('modal-open')">
+          <div class="menu-icon icon-open">➕</div>
+          <div class="menu-info">
+            <h3>فتح حساب</h3>
+            <span>إنشاء حساب جديد وإصدار إشعار صورة كبير برقم الحساب</span>
+          </div>
+        </div>
+
+        <!-- شحن حساب -->
+        <div class="menu-card" onclick="openModal('modal-charge')">
+          <div class="menu-icon icon-charge">💳</div>
+          <div class="menu-info">
+            <h3>شحن حساب</h3>
+            <span>إضافة رصيد للحسابات المفتوحة مسبقاً وإصدار إشعار صورة</span>
+          </div>
+        </div>
+
+        <!-- حظر مستخدم -->
+        <div class="menu-card" onclick="openModal('modal-ban')">
+          <div class="menu-icon icon-ban">🚫</div>
+          <div class="menu-info">
+            <h3>حظر مستخدم</h3>
+            <span>إيقاف وحظر حساب مستخدم وإصدار إشعار صورة</span>
+          </div>
+        </div>
+
+        <!-- فك حظر مستخدم -->
+        <div class="menu-card" onclick="openModal('modal-unban')">
+          <div class="menu-icon icon-unban">✅</div>
+          <div class="menu-info">
+            <h3>فك حظر مستخدم</h3>
+            <span>إعادة تفعيل الحساب المحظور وإصدار إشعار صورة</span>
+          </div>
+        </div>
+
+        <!-- تحميل تطبيق بنك الحظ -->
+        <div class="menu-card" onclick="downloadApp()">
+          <div class="menu-icon icon-app">📲</div>
+          <div class="menu-info">
+            <h3>تحميل تطبيق بنك الحظ</h3>
+            <span>تنزيل النسخة الرسمية لتطبيق بنك الحظ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة فتح حساب -->
+  <div id="modal-open" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>فتح حساب جديد</h3>
+        <button class="close-btn" onclick="closeModal('modal-open')">×</button>
+      </div>
+
+      <div id="open-form">
+        <div class="input-group">
+          <label>اكتب الاسم</label>
+          <input type="text" id="new-name" placeholder="اسم صاحب الحساب..." />
+        </div>
+        <div class="input-group">
+          <label>كلمة السر</label>
+          <input type="text" id="new-pass" placeholder="اكتب كلمة سر الحساب..." />
+        </div>
+        <button class="btn btn-gold" onclick="createAccount()">تأكيد فتح الحساب</button>
+      </div>
+
+      <div id="receipt-area" class="receipt-preview" style="display:none;">
+        <div class="copy-box">
+          <div class="copy-meta">
+            <div>رقم الحساب (7 أرقام)</div>
+            <div id="created-acc-text" class="copy-value"></div>
+          </div>
+          <button class="btn-copy" onclick="copyTextValue('created-acc-text', 'تم نسخ رقم الحساب')">نسخ الرقم</button>
+        </div>
+
+        <div class="copy-box">
+          <div class="copy-meta">
+            <div>كلمة السر</div>
+            <div id="created-pass-text" class="copy-value"></div>
+          </div>
+          <button class="btn-copy" onclick="copyTextValue('created-pass-text', 'تم نسخ كلمة السر')">نسخ السر</button>
+        </div>
+
+        <img id="receipt-img" class="receipt-large" alt="إشعار فتح حساب" />
+        <a id="download-receipt-btn" class="btn btn-emerald" style="display:block; text-decoration:none; margin-bottom:8px;" download="اشعار_فتح_حساب_بنك_الحظ.png">⬇️ حفظ إشعار الصورة</a>
+        <button class="btn" style="background:#334155; color:#fff;" onclick="resetOpenModal()">فتح حساب آخر</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة شحن حساب -->
+  <div id="modal-charge" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>شحن حساب</h3>
+        <button class="close-btn" onclick="closeModal('modal-charge')">×</button>
+      </div>
+
+      <div id="charge-form">
+        <div class="input-group">
+          <label>اكتب رقم الحساب</label>
+          <input type="number" id="charge-acc" placeholder="أدخل رقم الحساب (7 أرقام)..." />
+        </div>
+        <button class="btn btn-emerald" onclick="chargeAccount()">شحن الحساب</button>
+      </div>
+
+      <div id="charge-receipt-area" class="receipt-preview" style="display:none;">
+        <div class="copy-box">
+          <div class="copy-meta">
+            <div>رقم الحساب المشحون</div>
+            <div id="charged-acc-text" class="copy-value"></div>
+          </div>
+          <button class="btn-copy" onclick="copyTextValue('charged-acc-text', 'تم نسخ رقم الحساب')">نسخ الرقم</button>
+        </div>
+
+        <img id="charge-receipt-img" class="receipt-charge" alt="إشعار شحن حساب" />
+        <a id="download-charge-btn" class="btn btn-emerald" style="display:block; text-decoration:none; margin-bottom:8px;" download="اشعار_شحن_بنك_الحظ.png">⬇️ حفظ صورة إشعار الشحن</a>
+        <button class="btn" style="background:#334155; color:#fff;" onclick="resetChargeModal()">شحن حساب آخر</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة حظر مستخدم -->
+  <div id="modal-ban" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>حظر مستخدم</h3>
+        <button class="close-btn" onclick="closeModal('modal-ban')">×</button>
+      </div>
+
+      <div id="ban-form">
+        <div class="input-group">
+          <label>اكتب رقم الحساب</label>
+          <input type="number" id="ban-acc" placeholder="أدخل رقم الحساب المراد حظره..." oninput="previewAccountName('ban-acc', 'ban-preview')" />
+        </div>
+        <div id="ban-preview" class="account-preview-banner">الاسم: <strong>—</strong></div>
+        <button class="btn btn-danger" onclick="banAccount()">تأكيد الحظر</button>
+      </div>
+
+      <div id="ban-receipt-area" class="receipt-preview" style="display:none;">
+        <div class="copy-box">
+          <div class="copy-meta">
+            <div>رقم الحساب المحظور</div>
+            <div id="banned-acc-text" class="copy-value"></div>
+          </div>
+          <button class="btn-copy" onclick="copyTextValue('banned-acc-text', 'تم نسخ رقم الحساب')">نسخ الرقم</button>
+        </div>
+
+        <img id="ban-receipt-img" class="receipt-ban" alt="إشعار حظر مستخدم" />
+        <a id="download-ban-btn" class="btn btn-danger" style="display:block; text-decoration:none; margin-bottom:8px;" download="اشعار_حظر_بنك_الحظ.png">⬇️ حفظ صورة إشعار الحظر</a>
+        <button class="btn" style="background:#334155; color:#fff;" onclick="resetBanModal()">حظر مستخدم آخر</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة فك حظر مستخدم -->
+  <div id="modal-unban" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>فك حظر مستخدم</h3>
+        <button class="close-btn" onclick="closeModal('modal-unban')">×</button>
+      </div>
+
+      <div id="unban-form">
+        <div class="input-group">
+          <label>اكتب رقم الحساب</label>
+          <input type="number" id="unban-acc" placeholder="أدخل رقم الحساب لفك الحظر..." oninput="previewAccountName('unban-acc', 'unban-preview')" />
+        </div>
+        <div id="unban-preview" class="account-preview-banner">الاسم: <strong>—</strong></div>
+        <button class="btn btn-info" onclick="unbanAccount()">فك الحظر</button>
+      </div>
+
+      <div id="unban-receipt-area" class="receipt-preview" style="display:none;">
+        <div class="copy-box">
+          <div class="copy-meta">
+            <div>رقم الحساب المفكوك حظره</div>
+            <div id="unbanned-acc-text" class="copy-value"></div>
+          </div>
+          <button class="btn-copy" onclick="copyTextValue('unbanned-acc-text', 'تم نسخ رقم الحساب')">نسخ الرقم</button>
+        </div>
+
+        <img id="unban-receipt-img" class="receipt-unban" alt="إشعار فك حظر مستخدم" />
+        <a id="download-unban-btn" class="btn btn-info" style="display:block; text-decoration:none; margin-bottom:8px;" download="اشعار_فك_الحظر_بنك_الحظ.png">⬇️ حفظ صورة إشعار فك الحظر</a>
+        <button class="btn" style="background:#334155; color:#fff;" onclick="resetUnbanModal()">فك حظر مستخدم آخر</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- كانفاس مخفي لتوليد إشعارات الصور -->
+  <canvas id="receipt-canvas" width="1080" height="820" style="display:none;"></canvas>
+  <canvas id="charge-canvas" width="1080" height="620" style="display:none;"></canvas>
+  <canvas id="status-canvas" width="1080" height="640" style="display:none;"></canvas>
+
+  <!-- الفوتر -->
+  <footer>
+    <div>تواصل مع المطور</div>
+    <div class="footer-links">
+      <a class="wa-footer" href="https://wa.me/22376335433" target="_blank" rel="noopener noreferrer">💬 واتساب +22376335433 🇲🇱</a>
+      <a href="https://t.me/Foa599" target="_blank" rel="noopener noreferrer">✈️ تلجرام @Foa599</a>
+    </div>
+  </footer>
+
+  <script>
+    const SECRET_PASS = "F. B. L.123";
+    const APP_DOWNLOAD_URL = "https://www.mediafire.com/file/63uzhaeaq4sfggp/app-debug.apk/file";
+    const STORAGE_KEY = "bank_alhazz_accounts_v1";
+
+    function loadAccounts() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveAccounts(accounts) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(accounts));
+    }
+
+    document.getElementById("admin-pass").addEventListener("keyup", function(e) {
+      if (e.key === "Enter") checkLogin();
+    });
+
+    function checkLogin() {
+      const entered = document.getElementById("admin-pass").value.trim();
+      const err = document.getElementById("login-error");
+      if (entered === SECRET_PASS) {
+        err.style.display = "none";
+        document.getElementById("login-screen").style.display = "none";
+        document.getElementById("dashboard-screen").style.display = "block";
+      } else {
+        err.style.display = "block";
+      }
+    }
+
+    function openModal(id) {
+      document.getElementById(id).style.display = "flex";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    function showToast(message, borderColor = "#10b981") {
+      const toast = document.getElementById("toast");
+      toast.style.borderColor = borderColor;
+      toast.textContent = message;
+      toast.style.display = "block";
+      setTimeout(() => {
+        toast.style.display = "none";
+      }, 3400);
+    }
+
+    function previewAccountName(inputId, previewId) {
+      const acc = document.getElementById(inputId).value.trim();
+      const banner = document.getElementById(previewId);
+      if (!acc) {
+        banner.innerHTML = 'الاسم: <strong>—</strong>';
+        return;
+      }
+      const accounts = loadAccounts();
+      if (accounts[acc]) {
+        banner.innerHTML = 'الاسم: <strong>' + accounts[acc].name + '</strong>';
+      } else {
+        banner.innerHTML = 'الاسم: <strong style="color:#ef4444;">حساب غير موجود</strong>';
+      }
+    }
+
+    function copyTextValue(elementId, successMsg) {
+      const text = document.getElementById(elementId).textContent.trim();
+      if (!text) return;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("✅ " + successMsg, "#f59e0b");
+        }).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      showToast("✅ " + successMsg, "#f59e0b");
+    }
+
+    function generateAccountNumber(accounts) {
+      let acc = "";
+      do {
+        acc = Math.floor(1000000 + Math.random() * 9000000).toString();
+      } while (accounts[acc]);
+      return acc;
+    }
+
+    function createAccount() {
+      const name = document.getElementById("new-name").value.trim();
+      const pass = document.getElementById("new-pass").value.trim();
+
+      if (!name || !pass) {
+        showToast("⚠️ يرجى كتابة الاسم وكلمة السر أولاً", "#ef4444");
+        return;
+      }
+
+      const accounts = loadAccounts();
+      const accNumber = generateAccountNumber(accounts);
+      accounts[accNumber] = {
+        name,
+        pass,
+        banned: false,
+        charges: 0,
+        createdAt: new Date().toISOString()
+      };
+      saveAccounts(accounts);
+
+      const imageDataUrl = generateReceiptImage(name, accNumber, pass);
+
+      document.getElementById("created-acc-text").textContent = accNumber;
+      document.getElementById("created-pass-text").textContent = pass;
+
+      document.getElementById("open-form").style.display = "none";
+      document.getElementById("receipt-img").src = imageDataUrl;
+      document.getElementById("download-receipt-btn").href = imageDataUrl;
+      document.getElementById("receipt-area").style.display = "block";
+
+      showToast("✅ تم فتح الحساب بنجاح", "#10b981");
+    }
+
+    function resetOpenModal() {
+      document.getElementById("new-name").value = "";
+      document.getElementById("new-pass").value = "";
+      document.getElementById("receipt-area").style.display = "none";
+      document.getElementById("open-form").style.display = "block";
+    }
+
+    function generateReceiptImage(name, accNumber, pass) {
+      const canvas = document.getElementById("receipt-canvas");
+      const ctx = canvas.getContext("2d");
+
+      const grad = ctx.createLinearGradient(0, 0, 1080, 820);
+      grad.addColorStop(0, "#0b1120");
+      grad.addColorStop(1, "#1e293b");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 820);
+
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = 8;
+      ctx.strokeRect(32, 32, 1016, 756);
+
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "bold 52px Tahoma, Arial";
+      ctx.textAlign = "center";
+      ctx.fillText("🏦 بنك الحظ - إشعار فتح حساب", 540, 125);
+
+      ctx.fillStyle = "rgba(16, 185, 129, 0.2)";
+      ctx.fillRect(310, 160, 460, 74);
+      ctx.fillStyle = "#34d399";
+      ctx.font = "bold 38px Tahoma, Arial";
+      ctx.fillText("✔ تم فتح الحساب بنجاح", 540, 210);
+
+      ctx.strokeStyle = "rgba(255,255,255,0.16)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(90, 275);
+      ctx.lineTo(990, 275);
+      ctx.stroke();
+
+      ctx.textAlign = "right";
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "36px Tahoma, Arial";
+      ctx.fillText("الاسم:", 960, 365);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 42px Tahoma, Arial";
+      ctx.fillText(name, 730, 365);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "36px Tahoma, Arial";
+      ctx.fillText("رقم الحساب:", 960, 475);
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "bold 52px Tahoma, Arial";
+      ctx.fillText(accNumber, 730, 475);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "36px Tahoma, Arial";
+      ctx.fillText("كلمة السر:", 960, 585);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 42px Tahoma, Arial";
+      ctx.fillText(pass, 730, 585);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "28px Tahoma, Arial";
+      const dateStr = new Date().toLocaleDateString("ar-EG");
+      ctx.fillText("إدارة بنك الحظ • التاريخ: " + dateStr, 540, 725);
+
+      return canvas.toDataURL("image/png");
+    }
+
+    function generateChargeImage(acc, ownerName) {
+      const canvas = document.getElementById("charge-canvas");
+      const ctx = canvas.getContext("2d");
+
+      const grad = ctx.createLinearGradient(0, 0, 1080, 620);
+      grad.addColorStop(0, "#064e3b");
+      grad.addColorStop(0.5, "#0f172a");
+      grad.addColorStop(1, "#1e293b");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 620);
+
+      ctx.strokeStyle = "#10b981";
+      ctx.lineWidth = 8;
+      ctx.strokeRect(32, 32, 1016, 556);
+
+      ctx.fillStyle = "#6ee7b7";
+      ctx.font = "bold 50px Tahoma, Arial";
+      ctx.textAlign = "center";
+      ctx.fillText("💳 بنك الحظ - إشعار شحن حساب", 540, 125);
+
+      ctx.fillStyle = "rgba(16, 185, 129, 0.22)";
+      ctx.fillRect(320, 162, 440, 72);
+      ctx.fillStyle = "#34d399";
+      ctx.font = "bold 38px Tahoma, Arial";
+      ctx.fillText("✔ تم شحن الحساب", 540, 210);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "34px Tahoma, Arial";
+      ctx.fillText("صاحب الحساب:", 950, 325);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 38px Tahoma, Arial";
+      ctx.fillText(ownerName, 680, 325);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "34px Tahoma, Arial";
+      ctx.fillText("رقم الحساب:", 950, 420);
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "bold 46px Tahoma, Arial";
+      ctx.fillText(acc, 680, 420);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "26px Tahoma, Arial";
+      const dateStr = new Date().toLocaleDateString("ar-EG");
+      ctx.fillText("إدارة بنك الحظ • التاريخ: " + dateStr, 540, 535);
+
+      return canvas.toDataURL("image/png");
+    }
+
+    function generateStatusImage(mode, acc, ownerName) {
+      const canvas = document.getElementById("status-canvas");
+      const ctx = canvas.getContext("2d");
+      const isBan = mode === "ban";
+
+      const grad = ctx.createLinearGradient(0, 0, 1080, 640);
+      grad.addColorStop(0, isBan ? "#450a0a" : "#172554");
+      grad.addColorStop(0.55, "#0f172a");
+      grad.addColorStop(1, "#1e293b");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 640);
+
+      ctx.strokeStyle = isBan ? "#ef4444" : "#3b82f6";
+      ctx.lineWidth = 8;
+      ctx.strokeRect(32, 32, 1016, 576);
+
+      ctx.fillStyle = isBan ? "#fca5a5" : "#93c5fd";
+      ctx.font = "bold 48px Tahoma, Arial";
+      ctx.textAlign = "center";
+      ctx.fillText(isBan ? "🚫 بنك الحظ - إشعار حظر مستخدم" : "✅ بنك الحظ - إشعار فك حظر مستخدم", 540, 122);
+
+      ctx.fillStyle = isBan ? "rgba(239, 68, 68, 0.22)" : "rgba(59, 130, 246, 0.22)";
+      ctx.fillRect(260, 160, 560, 74);
+      ctx.fillStyle = isBan ? "#f87171" : "#60a5fa";
+      ctx.font = "bold 38px Tahoma, Arial";
+      ctx.fillText(isBan ? "تم حظر المستخدم" : "تم فك حظر المستخدم", 540, 210);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "34px Tahoma, Arial";
+      ctx.fillText("رقم الحساب:", 950, 330);
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "bold 46px Tahoma, Arial";
+      ctx.fillText(acc, 690, 330);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "34px Tahoma, Arial";
+      ctx.fillText("الاسم:", 950, 430);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 42px Tahoma, Arial";
+      ctx.fillText(ownerName, 690, 430);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "26px Tahoma, Arial";
+      const dateStr = new Date().toLocaleDateString("ar-EG");
+      ctx.fillText("إدارة بنك الحظ • التاريخ: " + dateStr, 540, 555);
+
+      return canvas.toDataURL("image/png");
+    }
+
+    function chargeAccount() {
+      const acc = document.getElementById("charge-acc").value.trim();
+      if (!acc) {
+        showToast("⚠️ يرجى كتابة رقم الحساب", "#ef4444");
+        return;
+      }
+
+      const accounts = loadAccounts();
+      if (!accounts[acc]) {
+        showToast("❌ لا يمكن الشحن: هذا الحساب غير موجود، يجب فتح حساب أولاً", "#ef4444");
+        return;
+      }
+
+      accounts[acc].charges = (accounts[acc].charges || 0) + 1;
+      saveAccounts(accounts);
+
+      const imageDataUrl = generateChargeImage(acc, accounts[acc].name);
+      document.getElementById("charged-acc-text").textContent = acc;
+      document.getElementById("charge-receipt-img").src = imageDataUrl;
+      document.getElementById("download-charge-btn").href = imageDataUrl;
+
+      document.getElementById("charge-form").style.display = "none";
+      document.getElementById("charge-receipt-area").style.display = "block";
+
+      showToast("✅ تم شحن الحساب (" + acc + ") بنجاح", "#10b981");
+    }
+
+    function resetChargeModal() {
+      document.getElementById("charge-acc").value = "";
+      document.getElementById("charge-receipt-area").style.display = "none";
+      document.getElementById("charge-form").style.display = "block";
+    }
+
+    function banAccount() {
+      const acc = document.getElementById("ban-acc").value.trim();
+      if (!acc) {
+        showToast("⚠️ يرجى كتابة رقم الحساب", "#ef4444");
+        return;
+      }
+
+      const accounts = loadAccounts();
+      if (!accounts[acc]) {
+        showToast("❌ هذا الحساب غير موجود في السجل", "#ef4444");
+        return;
+      }
+
+      accounts[acc].banned = true;
+      saveAccounts(accounts);
+
+      const ownerName = accounts[acc].name;
+      const imageDataUrl = generateStatusImage("ban", acc, ownerName);
+
+      document.getElementById("banned-acc-text").textContent = acc;
+      document.getElementById("ban-receipt-img").src = imageDataUrl;
+      document.getElementById("download-ban-btn").href = imageDataUrl;
+
+      document.getElementById("ban-form").style.display = "none";
+      document.getElementById("ban-receipt-area").style.display = "block";
+
+      showToast("🚫 تم حظر المستخدم (" + ownerName + ")", "#ef4444");
+    }
+
+    function resetBanModal() {
+      document.getElementById("ban-acc").value = "";
+      document.getElementById("ban-preview").innerHTML = 'الاسم: <strong>—</strong>';
+      document.getElementById("ban-receipt-area").style.display = "none";
+      document.getElementById("ban-form").style.display = "block";
+    }
+
+    function unbanAccount() {
+      const acc = document.getElementById("unban-acc").value.trim();
+      if (!acc) {
+        showToast("⚠️ يرجى كتابة رقم الحساب", "#ef4444");
+        return;
+      }
+
+      const accounts = loadAccounts();
+      if (!accounts[acc]) {
+        showToast("❌ هذا الحساب غير موجود في السجل", "#ef4444");
+        return;
+      }
+
+      accounts[acc].banned = false;
+      saveAccounts(accounts);
+
+      const ownerName = accounts[acc].name;
+      const imageDataUrl = generateStatusImage("unban", acc, ownerName);
+
+      document.getElementById("unbanned-acc-text").textContent = acc;
+      document.getElementById("unban-receipt-img").src = imageDataUrl;
+      document.getElementById("download-unban-btn").href = imageDataUrl;
+
+      document.getElementById("unban-form").style.display = "none";
+      document.getElementById("unban-receipt-area").style.display = "block";
+
+      showToast("✅ تم فك الحظر عن المستخدم (" + ownerName + ")", "#3b82f6");
+    }
+
+    function resetUnbanModal() {
+      document.getElementById("unban-acc").value = "";
+      document.getElementById("unban-preview").innerHTML = 'الاسم: <strong>—</strong>';
+      document.getElementById("unban-receipt-area").style.display = "none";
+      document.getElementById("unban-form").style.display = "block";
+    }
+
+    function downloadApp() {
+      showToast("📲 جاري تحويلك إلى صفحة تحميل التطبيق...", "#c084fc");
+      setTimeout(() => {
+        window.open(APP_DOWNLOAD_URL, "_blank", "noopener,noreferrer");
+      }, 450);
+    }
+  </script>
+</body>
+</html>
